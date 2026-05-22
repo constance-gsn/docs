@@ -43,13 +43,17 @@ Pipecat provides `LocalSmartTurnAnalyzerV3` which runs inference locally using O
 
 ## Installation
 
-Smart Turn dependencies (`transformers`, `onnxruntime`) are included with the core `pipecat-ai` package — no extra installation is needed.
+Smart Turn dependencies are included with the core `pipecat-ai` package — no extra installation is needed.
 
 ```bash
 uv add pipecat-ai
 ```
 
 The Smart Turn model weights are bundled with Pipecat, so no need to download these separately.
+
+<Note>
+  Smart Turn v3 uses a vendored numpy-only implementation for feature extraction, eliminating the `transformers` dependency. This reduces memory usage at import from ~566 MB to ~60 MB and cold-start time from ~5.0s to ~0.3s while maintaining numerical equivalence with the original implementation.
+</Note>
 
 ## Integration with User Turn Strategies
 
